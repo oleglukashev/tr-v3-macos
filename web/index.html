@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Traken Chart</title>
+  </head>
+  <body>
+    <div id="app">
+      <header class="toolbar" aria-label="Панель графика">
+        <img class="brand" src="./images/logo.png" alt="Traken" />
+        <select id="chart-type" class="page-name" aria-label="Тип графика">
+          <option value="dhm">DHM (graph)</option>
+          <option value="xv">Range XV</option>
+        </select>
+        <span class="divider" aria-hidden="true"></span>
+        <select id="service" aria-label="Торговый сервис"><option>Загрузка…</option></select>
+        <span class="divider" aria-hidden="true"></span>
+        <select id="pair" aria-label="Пара"><option>Загрузка…</option></select>
+        <select id="timeframe" aria-label="Таймфрейм"></select>
+        <select id="range" aria-label="Размер XV" hidden></select>
+        <span id="status" role="status">Подключение…</span>
+        <button id="chart-settings-button" class="settings-button" type="button" aria-label="Open chart settings" title="Chart settings">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m6 16 5-5 3 2 6-7"/><path d="M17 6h3v3"/></svg>
+        </button>
+      </header>
+      <div id="chart"></div>
+      <dialog id="chart-settings" aria-labelledby="chart-settings-title">
+        <form id="chart-settings-form" method="dialog">
+          <div class="settings-title" id="chart-settings-title">Chart settings</div>
+          <div class="settings-content">
+            <label class="settings-option"><input id="setting-volume" type="checkbox" />Показывать объем?</label>
+            <label class="settings-option"><input id="setting-delta" type="checkbox" />Показывать дельту (footprint, Δ bid/ask)?</label>
+            <button class="settings-save" type="submit" value="save">Save</button>
+          </div>
+        </form>
+      </dialog>
+      <div id="drawing-toolbar" aria-label="Инструменты рисования">
+        <div id="drawing-tools" hidden></div>
+        <button id="drawing-toggle" class="draw-button" type="button" aria-label="Инструменты рисования" aria-expanded="false" title="Инструменты рисования">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg>
+        </button>
+      </div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
